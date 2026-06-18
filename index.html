@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STUDIO RABISKA TATTOO · Gestão</title>
+<style>
+  :root{ --bg:#f7f7f5; --pa:#ffffff; --ink:#111; --dim:#6b6b6b; --line:#e6e4df; --ok:#1f8b4c; --warn:#b8860b; --bad:#c0392b; --accent:#111; }
+  *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font-family:"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 16px 60px}
+  /* topbar */
+  .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .logo{border:1.5px solid var(--ink);padding:8px 14px;display:inline-flex;flex-direction:column;line-height:1}
+  .logo b{font-weight:700;letter-spacing:.34em;font-size:.92rem}
+  .logo span{font-size:.56rem;letter-spacing:.28em;color:var(--dim);margin-top:5px}
+  .top .right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  select,.btn{font:inherit;border:1px solid var(--line);background:var(--pa);color:var(--ink);border-radius:8px;padding:8px 12px;cursor:pointer}
+  .btn.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+  h1{font-size:1.15rem;font-weight:600;margin:26px 0 2px;letter-spacing:.01em}
+  .muted{color:var(--dim);font-size:.86rem;margin:0 0 16px}
+  /* kpis */
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+  .kpi{background:var(--pa);border:1px solid var(--line);border-radius:12px;padding:16px}
+  .kpi .l{color:var(--dim);font-size:.76rem;text-transform:uppercase;letter-spacing:.08em;margin:0 0 8px}
+  .kpi .v{font-size:1.7rem;font-weight:700;margin:0}
+  .kpi .s{font-size:.78rem;margin:6px 0 0}
+  .up{color:var(--ok)} .down{color:var(--bad)} .hold{color:var(--warn)}
+  /* section */
+  .sec{background:var(--pa);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:22px}
+  .sec h2{font-size:1rem;font-weight:600;margin:0 0 4px} .sec .sub{color:var(--dim);font-size:.82rem;margin:0 0 14px}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-top:1px solid var(--line)}
+  .row:first-of-type{border-top:none}
+  .row .a{display:flex;flex-direction:column} .row .a .t{font-weight:600;font-size:.95rem} .row .a .d{color:var(--dim);font-size:.8rem;margin-top:2px}
+  .chip{font-size:.72rem;padding:3px 10px;border-radius:20px;border:1px solid var(--line);white-space:nowrap}
+  .c-ok{color:var(--ok);border-color:#bfe3cb;background:#f0faf3}
+  .c-warn{color:var(--warn);border-color:#ecd9a6;background:#fbf6e9}
+  .c-bad{color:var(--bad);border-color:#eec3bd;background:#fbeeec}
+  /* attention banner */
+  .att{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+  .att .item{border:1px solid var(--line);border-radius:10px;padding:13px 14px;background:#fff}
+  .att .item b{font-size:1.5rem;display:block} .att .item small{color:var(--dim)}
+  .ai{display:flex;gap:10px;align-items:flex-start;background:#fbf6e9;border:1px solid #ecd9a6;border-radius:10px;padding:12px 14px;margin-top:12px;font-size:.9rem}
+  /* owner grid */
+  .own{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+  .own .u{border:1px solid var(--line);border-radius:10px;padding:14px}
+  .own .u .n{font-weight:600} .own .u .f{font-size:1.4rem;font-weight:700;margin:6px 0 0} .own .u .g{font-size:.78rem;color:var(--dim)}
+  footer{color:var(--dim);font-size:.78rem;margin-top:30px;text-align:center}
+  .demoTag{display:inline-block;font-size:.7rem;color:var(--dim);border:1px solid var(--line);border-radius:20px;padding:2px 10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div class="logo"><b>RABISKA</b><span>STUDIO · TATTOO</span></div>
+    <div class="right">
+      <span class="demoTag">demo</span>
+      <select id="unidade" onchange="render()">
+        <option value="lisboa">📍 Lisboa (Portugal)</option>
+        <option value="londres">📍 London (UK)</option>
+        <option value="niteroi">📍 Niterói (Brasil)</option>
+      </select>
+      <button class="btn dark" onclick="document.getElementById('dono').scrollIntoView({behavior:'smooth'})">Visão do dono</button>
+    </div>
+  </div>
+
+  <h1>Painel de gestão — <span id="tituloUnidade">Lisboa</span></h1>
+  <p class="muted">Unique and unforgettable tattoos since 2016 · 30+ artistas · 10.000+ projetos</p>
+
+  <div class="kpis" id="kpis"></div>
+
+  <!-- precisa de atenção -->
+  <div class="sec">
+    <h2>⚡ Precisa de atenção hoje</h2>
+    <p class="sub">O que tá vazando dinheiro e tempo agora.</p>
+    <div class="att" id="atencao"></div>
+    <div class="ai" id="aiBox">
+      <span>🤖</span>
+      <div><b>Atendente automático</b> — respondeu <b id="aiResp">14</b> DMs do Instagram hoje e
+      pré-agendou <b id="aiAgd">3</b> sessões. <span style="color:var(--dim)">Você não precisa responder mensagem o dia todo — ele filtra e só te passa o que precisa de você.</span></div>
+    </div>
+  </div>
+
+  <!-- agenda -->
+  <div class="sec">
+    <h2>📅 Agenda de hoje</h2>
+    <p class="sub">Por artista · sinal pago corta o furo (no-show).</p>
+    <div id="agenda"></div>
+  </div>
+
+  <!-- clientes / sessões -->
+  <div class="sec">
+    <h2>🎨 Projetos & sessões</h2>
+    <p class="sub">Quem está no meio de um projeto e quem precisa voltar pro retoque.</p>
+    <div id="projetos"></div>
+  </div>
+
+  <!-- visão do dono -->
+  <div class="sec" id="dono">
+    <h2>👑 Visão do dono — as 3 unidades num lugar</h2>
+    <p class="sub">Faturamento do mês por estúdio, cada um na sua moeda + total convertido.</p>
+    <div class="own" id="ownGrid"></div>
+    <p class="muted" style="margin-top:14px">Total do mês (convertido): <b id="ownTotal">R$ —</b></p>
+  </div>
+
+  <footer>STUDIO RABISKA TATTOO · painel de gestão (demo com dados simulados) · feito sob medida pra estúdios de tatuagem</footer>
+</div>
+
+<script>
+const dados = {
+  lisboa: { nome:"Lisboa", moeda:"€",
+    kpis:[ {l:"Faturamento do mês",v:"€ 12.400",s:"+18% vs mês passado",c:"up"},
+           {l:"Agendamentos hoje",v:"7",s:"2 aguardando sinal",c:"hold"},
+           {l:"Taxa de no-show",v:"18%",s:"meta: abaixo de 8%",c:"down"},
+           {l:"Sinais a receber",v:"€ 640",s:"3 clientes",c:"hold"} ],
+    atencao:[ {n:"3",t:"clientes sem sinal pago",sub:"risco de furo hoje"},
+              {n:"4",t:"retoques pra agendar",sub:"cicatrização concluída"},
+              {n:"9",t:"DMs sem resposta",sub:"Instagram + WhatsApp"} ],
+    ai:{resp:9, agd:2},
+    agenda:[ {h:"11:00",art:"João",cli:"Marta R.",proj:"Antebraço · realismo (sessão 2/4)",st:"ok",lbl:"sinal pago"},
+             {h:"13:30",art:"João",cli:"Tiago S.",proj:"Leão peito · fechamento",st:"warn",lbl:"aguardando sinal"},
+             {h:"15:00",art:"Bia",cli:"Helena M.",proj:"Fine line pulso",st:"ok",lbl:"confirmado"},
+             {h:"17:00",art:"Bia",cli:"Rúben P.",proj:"Cover-up panturrilha",st:"bad",lbl:"sem sinal · risco"} ],
+    projetos:[ {cli:"Marta R.",proj:"Braço fechado realismo",ses:"2 de 4 sessões",ret:"—"},
+               {cli:"André L.",proj:"Costas · projeto grande",ses:"3 de 6 sessões",ret:"—"},
+               {cli:"Sofia C.",proj:"Ombro realismo",ses:"concluído",ret:"retoque em 20 dias"} ] },
+  londres: { nome:"London", moeda:"£",
+    kpis:[ {l:"Faturamento do mês",v:"£ 9.840",s:"+9% vs mês passado",c:"up"},
+           {l:"Agendamentos hoje",v:"6",s:"todos confirmados",c:"up"},
+           {l:"Taxa de no-show",v:"12%",s:"meta: abaixo de 8%",c:"down"},
+           {l:"Sinais a receber",v:"£ 520",s:"2 clientes",c:"hold"} ],
+    atencao:[ {n:"2",t:"clientes sem sinal pago",sub:"risco de furo hoje"},
+              {n:"3",t:"retoques pra agendar",sub:"cicatrização concluída"},
+              {n:"15",t:"DMs sem resposta",sub:"36k seguidores no IG"} ],
+    ai:{resp:21, agd:4},
+    agenda:[ {h:"10:00",art:"Leo",cli:"Emma W.",proj:"Sleeve · realism (4/5)",st:"ok",lbl:"deposit paid"},
+             {h:"12:30",art:"Leo",cli:"Jack T.",proj:"Portrait forearm",st:"ok",lbl:"confirmed"},
+             {h:"15:00",art:"Nina",cli:"Olivia H.",proj:"Fine line back",st:"warn",lbl:"awaiting deposit"} ],
+    projetos:[ {cli:"Emma W.",proj:"Full sleeve realism",ses:"4 de 5 sessões",ret:"—"},
+               {cli:"Daniel K.",proj:"Chest piece",ses:"1 de 3 sessões",ret:"—"} ] },
+  niteroi: { nome:"Niterói", moeda:"R$",
+    kpis:[ {l:"Faturamento do mês",v:"R$ 48.200",s:"+22% vs mês passado",c:"up"},
+           {l:"Agendamentos hoje",v:"12",s:"4 aguardando sinal",c:"hold"},
+           {l:"Taxa de no-show",v:"15%",s:"meta: abaixo de 8%",c:"down"},
+           {l:"Sinais a receber",v:"R$ 1.350",s:"5 clientes",c:"hold"} ],
+    atencao:[ {n:"5",t:"clientes sem sinal pago",sub:"risco de furo hoje"},
+              {n:"6",t:"retoques pra agendar",sub:"cicatrização concluída"},
+              {n:"23",t:"DMs sem resposta",sub:"a unidade que mais recebe"} ],
+    ai:{resp:18, agd:5},
+    agenda:[ {h:"09:30",art:"Rafa",cli:"Camila D.",proj:"Braço realismo (3/4)",st:"ok",lbl:"sinal pago"},
+             {h:"11:00",art:"Rafa",cli:"Bruno A.",proj:"Lobo costas",st:"ok",lbl:"confirmado"},
+             {h:"14:00",art:"Duda",cli:"Letícia F.",proj:"Fine line tornozelo",st:"warn",lbl:"aguardando sinal"},
+             {h:"16:30",art:"Duda",cli:"Pedro M.",proj:"Cover-up braço",st:"bad",lbl:"sem sinal · risco"} ],
+    projetos:[ {cli:"Camila D.",proj:"Braço fechado realismo",ses:"3 de 4 sessões",ret:"—"},
+               {cli:"Marcos V.",proj:"Perna · projeto grande",ses:"2 de 6 sessões",ret:"—"},
+               {cli:"Joana R.",proj:"Antebraço realismo",ses:"concluído",ret:"retoque em 15 dias"} ] }
+};
+const cls={ok:"c-ok",warn:"c-warn",bad:"c-bad"};
+function render(){
+  const u=document.getElementById('unidade').value, d=dados[u];
+  document.getElementById('tituloUnidade').textContent=d.nome;
+  document.getElementById('kpis').innerHTML=d.kpis.map(k=>`<div class="kpi"><p class="l">${k.l}</p><p class="v">${k.v}</p><p class="s ${k.c}">${k.s}</p></div>`).join('');
+  document.getElementById('atencao').innerHTML=d.atencao.map(a=>`<div class="item"><b>${a.n}</b>${a.t}<br><small>${a.sub}</small></div>`).join('');
+  document.getElementById('aiResp').textContent=d.ai.resp; document.getElementById('aiAgd').textContent=d.ai.agd;
+  document.getElementById('agenda').innerHTML=d.agenda.map(a=>`<div class="row"><div class="a"><span class="t">${a.h} · ${a.cli}</span><span class="d">${a.art} · ${a.proj}</span></div><span class="chip ${cls[a.st]}">${a.lbl}</span></div>`).join('');
+  document.getElementById('projetos').innerHTML=d.projetos.map(p=>`<div class="row"><div class="a"><span class="t">${p.cli}</span><span class="d">${p.proj} · ${p.ses}</span></div><span class="chip ${p.ret==='—'?'c-ok':'c-warn'}">${p.ret==='—'?'em andamento':p.ret}</span></div>`).join('');
+}
+// visão do dono (sempre as 3)
+(function owner(){
+  const conv={niteroi:1, londres:6.6, lisboa:5.8}; // taxa simulada p/ converter em R$
+  const raw={niteroi:48200, londres:9840, lisboa:12400};
+  const moeda={niteroi:"R$", londres:"£", lisboa:"€"};
+  const nome={niteroi:"Niterói", londres:"London", lisboa:"Lisboa"};
+  let total=0; let html="";
+  ["niteroi","londres","lisboa"].forEach(k=>{ total+=raw[k]*conv[k];
+    html+=`<div class="u"><div class="n">${nome[k]}</div><div class="f">${moeda[k]} ${raw[k].toLocaleString('pt-BR')}</div><div class="g">≈ R$ ${(raw[k]*conv[k]).toLocaleString('pt-BR',{maximumFractionDigits:0})}</div></div>`; });
+  document.getElementById('ownGrid').innerHTML=html;
+  document.getElementById('ownTotal').textContent="R$ "+total.toLocaleString('pt-BR',{maximumFractionDigits:0});
+})();
+render();
+</script>
+</body>
+</html>
